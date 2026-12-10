@@ -53,7 +53,7 @@ export type ActivitySelection = z.infer<typeof ActivitySelectionSchema>;
 
 export const StepStateSchema = z.object({
   done: z.boolean(),
-  checklist: z.record(z.boolean()),
+  checklist: z.record(z.string(), z.boolean()),
   notes: z.string(),
   /** Activities performed on this step (activity steps only). */
   activities: z.array(ActivitySelectionSchema).optional(),
@@ -67,7 +67,7 @@ export const TurnSchema = z.object({
   currentStepKey: z.string().nullable(),
   startedAt: z.string(),
   completedAt: z.string().nullable(),
-  stepState: z.record(StepStateSchema),
+  stepState: z.record(z.string(), StepStateSchema),
 });
 export type Turn = z.infer<typeof TurnSchema>;
 

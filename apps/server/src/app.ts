@@ -57,9 +57,9 @@ export async function buildApp(config: Config): Promise<FastifyInstance> {
     await app.register(fastifyStatic, {
       root: config.webDist,
       prefix: config.basePath,
-      setHeaders: (res, filePath) => {
+      setHeaders: (reply, filePath) => {
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
-          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          reply.header('Cache-Control', 'public, max-age=31536000, immutable');
         }
       },
     });
